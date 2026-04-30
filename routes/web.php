@@ -1,19 +1,18 @@
 <?php
 
-use App\Http\Controllers\HarryController;
-use App\Http\Controllers\LahatController;
-use App\Http\Controllers\LoginrrController;
-use App\Http\Controllers\MoenController;
-use App\Http\Controllers\TadeoController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LoginrmController;
+use App\Http\Controllers\HomeController;
 
 Route::get('/', function () {
     return view('welcome');
 });
-//Route::get('/login',[LoginrmController::class, 'index'])->name('balikwelcome');
-Route::get('/harry',[LahatController::class, 'harry'])->name('harry');
-Route::get('/moen',[LahatController::class, 'moen'])->name('moen');
-Route::get('/tadeo',[LahatController::class, 'tadeo'])->name('tadeo');
 
-Route::get('/Tacdolgroup',[LahatController::class, 'balikwelcomet'])->name('balikwelcomet');
+Auth::routes();
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [ProductController::class, 'index'])->name('dashboard');
+    Route::resource('products', ProductController::class);
+});

@@ -11,3 +11,215 @@
 }
 
 @import url(https://fonts.googleapis.com/css?family=Roboto:300);
+
+
+:root {
+  --primary: #0d6efd;
+  --primary-dark: #0b5ed7;
+  --gradient-start: #4f46e5;
+  --gradient-end: #7c3aed;
+  --bg-light: #f8fafc;
+  --card-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --card-hover-shadow: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+}
+
+body {
+  background-color: var(--bg-light);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+
+.navbar {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  backdrop-filter: blur(10px);
+  background: rgba(33,37,41,0.95) !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.5rem;
+}
+
+
+.card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-weight: 600;
+  border-radius: 16px 16px 0 0 !important;
+  padding: 1.25rem 1.5rem;
+}
+
+
+.btn {
+  border-radius: 10px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border: none;
+  box-shadow: 0 4px 12px rgba(79,70,229,0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4338ca, #6d28d9);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79,70,229,0.4);
+}
+
+.btn-outline-primary {
+  border: 2px solid var(--gradient-start);
+  color: var(--gradient-start);
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: white;
+  border-color: transparent;
+}
+
+.btn-success {
+  background: #059669;
+  border: none;
+  box-shadow: 0 4px 12px rgba(5,150,105,0.3);
+}
+
+.btn-warning {
+  background: #f59e0b;
+  border: none;
+  color: white;
+}
+
+.btn-danger {
+  background: #ef4444;
+  border: none;
+}
+
+.product-card {
+  cursor: pointer;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+}
+
+.product-img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
+.product-card .card-body {
+  padding: 1.5rem;
+}
+
+.product-card .card-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-card .btn {
+  font-size: 0.85rem;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+}
+
+
+#filter-form {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 2rem;
+}
+
+#filter-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  color: #374151;
+}
+
+#filter-form .form-control,
+#filter-form .form-select {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0.55rem 1rem;
+}
+
+#filter-form .btn {
+  margin-top: 1.7rem;
+}
+
+.pagination .page-link {
+  border-radius: 10px;
+  margin: 0 3px;
+  border: none;
+  color: #374151;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.pagination .page-item.active .page-link {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  box-shadow: 0 2px 6px rgba(79,70,229,0.3);
+}
+
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 10% 20%, rgba(79,70,229,0.05) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(124,58,237,0.05) 0%, transparent 40%);
+}
+
+.welcome-content h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+  z-index: 1055;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+}
+
+.loading .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
